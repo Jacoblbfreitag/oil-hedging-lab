@@ -203,6 +203,12 @@ export default function Risk() {
             'Look at the stress test: a $50 move is far beyond VaR but happens in oil every few years.',
           ]}
         />
+        <Note title="A simplification in this VaR">
+          To keep it small, this VaR adds up each product’s months into one number, as if January and March always moved by the same amount.
+          That makes the Sing 0.5% −2,600 Feb / +2,200 Mar position look almost riskless, though Module 2 showed that flat overall is not
+          hedged. A real desk VaR uses a separate risk factor for each product and month. Months of the same product are highly but not
+          perfectly correlated (say 0.95–0.99), and that gap is exactly where time-spread risk shows up.
+        </Note>
         <Note title="What VaR misses">
           VaR says nothing about how bad the worst days are, relies on past correlations, and assumes you can exit in a day.{' '}
           <Term name="Expected shortfall">Expected shortfall</Term> and <Term name="Stress test">stress tests</Term> fill the gaps.
